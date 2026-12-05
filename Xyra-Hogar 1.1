@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#255e52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xyra Hogar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Xyra Hogar | Control quincenal</title>
+<style>
+:root{--page:#edf2ef;--frame:#fbfcfa;--ink:#203c36;--muted:#506b63;--primary:#255e52;--line:#cddad4;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #316a5e;outline-offset:3px}
+::selection{background:#c7e5d8;color:#173c30}
+.page{min-height:100svh;padding:4vh 4vw;display:flex}
+.frame{position:relative;isolation:isolate;flex:1;min-width:0;background:var(--frame);border:1px solid #cbd8d0;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px #2e594509;padding:0 0 28px}
+.ring{position:absolute;width:1100px;height:1100px;left:50%;top:-720px;transform:translateX(-50%) scaleY(1.03);border-radius:50%;z-index:-1;opacity:.55;background:repeating-conic-gradient(#477e74 0deg,#85aea5 .9deg,#c4dbd8 1.1deg,#91acba 1.84deg);-webkit-mask:radial-gradient(closest-side,transparent 66.6%,#000 66.8%,#000 99.6%,transparent);mask:radial-gradient(closest-side,transparent 66.6%,#000 66.8%,#000 99.6%,transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 24px 0}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;letter-spacing:-.045em}
+.brand svg{width:23px;height:24px}
+.nav-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:2px;padding:3px;border-radius:9px;background:#e3ece5bd;border:1px solid #c4d5caa3;backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px #fff9;flex-wrap:wrap}
+.pill button{border:0;background:none;border-radius:6px;padding:7px 12px;font-size:13px;white-space:nowrap}
+.pill button:hover{background:#fafff8b3}
+.pill button.on{background:#fff;color:var(--primary);font-weight:600;box-shadow:0 1px 3px #2e594514}
+.primary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;background:var(--primary);color:#f8fcf9;border:1px solid var(--primary);border-radius:9px;font-size:13px;font-weight:500;transition:translate .2s,background .2s,box-shadow .2s}
+.primary:hover{translate:0 -2px;background:#1e5247;box-shadow:0 5px 15px #2458461c}
+.ghost{height:34px;padding:0 13px;background:#f7fbf6d9;border:1px solid #b9cdc2;border-radius:9px;font-size:12px;color:#2a6653}
+.ghost:hover{background:#fff}.ghost.danger{color:#a3392c;border-color:#e0b9b3}
+main{padding:34px 28px 0;max-width:1040px;margin:0 auto;animation:rv .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rv{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;font-weight:600;letter-spacing:-.055em;color:#285a50;margin:6px 0 8px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+h2{font-size:15px;font-weight:600;color:#285a50;margin:24px 0 9px;letter-spacing:-.03em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.card span{display:block;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.card b{display:block;font-size:19px;color:var(--primary);margin-top:5px;font-weight:600}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--primary);color:#f3faf6;padding:9px 8px;font-size:11px;font-weight:500;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #e4ebe7}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right}td.c{text-align:center}
+.cat{color:#fff;font-weight:600;font-size:12px;white-space:nowrap}
+input[type=number],input[type=text]{padding:7px 8px;border:1px solid #b9cec0;border-radius:8px;background:#f4f8f0;color:#1f4936;font-size:13px;width:100%}
+.est{width:104px;text-align:right;font-weight:600;background:#fff;border-color:#c9d8cf}
+.price{width:108px;text-align:right;font-weight:600;background:#fff9d6;border-color:#dccf6a}
+input[type=checkbox]{width:21px;height:21px;accent-color:#255e52;cursor:pointer}
+tr.done td{background:#dcebdf!important}tr.over .price{color:#b0392c}
+.bar{height:9px;background:#e3ece5;border-radius:6px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%}
+.ok{color:#1e6f4e;font-weight:600}.bad{color:#b0392c;font-weight:600}
+.note{font-size:12px;color:#6b8279}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admcat{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.admhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.admhead input[type=color]{width:36px;height:34px;border:1px solid #b9cec0;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.admhead input[type=text]{font-weight:600;max-width:300px}
+.admbody{overflow-x:auto}.admbody table td{padding:5px 6px}.admbody input[type=text]{min-width:120px}.admbody .q{min-width:90px}.admbody input[type=number]{min-width:84px;text-align:right}
+.admfoot{padding:10px 12px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.sec h3{margin:0 0 4px;font-size:14px;font-weight:600;color:#285a50}
+.sec>.note{margin:0 0 12px}
+.fields{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:var(--muted)}
+.field input{width:140px;font-weight:600}
+.stepper{display:flex;align-items:center;gap:6px}.stepper .ghost{width:34px;padding:0;font-size:16px}.stepper input{width:70px;text-align:center}
+.apills{display:inline-flex;margin-bottom:18px}
+.status{font-size:12px;margin:10px 0 0;color:var(--muted)}
+ol li{margin-bottom:8px;line-height:1.55;color:#40594f;font-size:14px}
+@media(max-width:700px){.page{padding:10px}main{padding:24px 14px 0}.nav{padding:16px 14px 0}}
+</style>
+</head>
+<body>
+<div class="page"><section class="frame">
+ <div class="ring" aria-hidden="true"></div>
+ <header class="nav">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z"/><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845"/></svg>Xyra Hogar</div>
+  <div class="nav-actions"><nav class="pill" id="nav" aria-label="Secciones"></nav><button class="primary" id="reset">⟲ Reiniciar listas</button></div>
+ </header>
+ <main id="app"></main>
+</section></div>
+<script>
+// Valores por defecto: "producto|cant Q1|$ Q1|cant Q2|$ Q2"  (cantidad vacía = no se compra en esa quincena)
+const DEF=[
+["Proteínas","#b4574a",["Pollo|2.5 kg|32500|2.5 kg|32500","Carne de res|500 g|16000|500 g|16000","Carne de cerdo|500 g|8000|500 g|8000","Huevos|15 unid.|7500|15 unid.|7500","Pescado basa|500 g|4500|500 g|4500","Hígado de pollo|250 g|1500|250 g|1500"]],
+["Verduras","#3f8a5f",["Tomate|1 kg|3500|1 kg|3500","Cebolla cabezona|1 kg|2000|1 kg|2000","Cebolla larga|250 g|1000|250 g|1000","Zanahoria|1 kg|1500|1 kg|1500","Habichuela|500 g|1500|500 g|1500","Repollo|1 unid.|3000||","Lechuga|1 unid.|2000|1 unid.|2000","Pepino|750 g|1500|750 g|1500","Ahuyama|1 kg|2500|1 kg|2500","Pimentón|250 g|1250|250 g|1250","Brócoli|||1 unid.|6000","Ajo y cilantro|Surtido|2500|Surtido|2500","Reserva de compra|—|5250|—|2250"]],
+["Carbohidratos y despensa","#b8803a",["Arroz|2.5 kg|9000|2.5 kg|9000","Pasta|1 kg|3500|1 kg|3500","Harina de maíz|1 kg|3500|1 kg|3500","Avena|500 g|4500|500 g|4500","Papa|2.5 kg|6500|2.5 kg|6500","Yuca|1.5 kg|4000|1.5 kg|4000","Plátano|5 unid.|6000|5 unid.|6000","Lentejas|1 kg|5500|1 kg|5500","Fríjoles|500 g|4500|500 g|4500","Aceite|1 L|7000|1 L|7000","Leche|3 L|13500|3 L|13500","Pan|1 paq.|4000|1 paq.|4000","Panela|500 g|3000|500 g|3000","Sal y condimentos|Surtido|500|Surtido|500"]],
+["Aseo","#3f7fa3",["Detergente para ropa|1 kg|14000||","Lavaloza|500 ml|3500|500 ml|3500","Blanqueador|1 L|3000|1 L|3000","Desinfectante|||1 L|7000","Papel higiénico|6 rollos|9000|6 rollos|9000","Jabón de baño|2 unid.|5000|2 unid.|5000","Crema dental|1 unid.|6000|1 unid.|6000","Champú|||1 unid.|12000","Bolsas de basura|1 paq.|5000||","Esponjas|1 unid.|1000|1 unid.|1000","Reserva de ajuste|—|1000|—|1000"]],
+["Frutas","#7a5a96",["Banano|1.5 kg|4500|1.5 kg|4500","Papaya|1.5 kg|4000|1.5 kg|4000","Naranja|2 kg|3500|2 kg|3500","Guayaba|1 kg|3500|1 kg|3500","Mandarina|1 kg|3500|1 kg|3500","Mango|||2 kg|9000","Patilla|1 kg|2000|1 kg|2000","Piña|1 unid.|5000||","Reserva|—|4000||"]]
+];
+const mkDef=()=>{let n=0;return{people:2,payers:["Yo","Pareja"],bud:500000,b1:250000,b2:250000,cats:DEF.map((c,k)=>({n:c[0],c:c[1],t:[140000,55000,150000,95000,60000][k],items:c[2].map(s=>{const f=s.split("|");return{id:"d"+n++,n:f[0],q1:f[1],p1:+f[2]||0,q2:f[3],p2:+f[4]||0}})}))}};
+const KC="mq_cfg_v2",KS="mq_state_v2",KP="mq_preset_v2";
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const KH="mq_hist_v2",KY="mq_pay_v2";
+let CFG=ld(KC,null)||mkDef(),S=ld(KS,{1:{},2:{}}),view="r",HIST=ld(KH,[]),PAY=ld(KY,[]),gt="h",gf="m";
+function norm(){if(!Array.isArray(CFG.payers))CFG.payers=["Yo","Pareja"];CFG.people=Math.max(1,Math.round(+CFG.people||2));CFG.bud=+CFG.bud||0;if(CFG.b1==null)CFG.b1=CFG.bud/2;if(CFG.b2==null)CFG.b2=CFG.bud/2;CFG.cats.forEach(c=>{if(c.t==null)c.t=c.items.reduce((s,i)=>s+(+i.p1||0)+(+i.p2||0),0)})}
+norm();
+const r50=n=>Math.round(n/50)*50;
+function fit(q){const T=CFG["b"+q],its=[];CFG.cats.forEach(c=>c.items.forEach(i=>{if(String(i["q"+q]||"").trim()!==""&&(+i["p"+q]||0)>0)its.push(i)}));
+ const cur=its.reduce((a,i)=>a+i["p"+q],0);if(!its.length||!cur||!T)return;
+ its.forEach(i=>i["p"+q]=r50(i["p"+q]*T/cur));
+ const d=T-its.reduce((a,i)=>a+i["p"+q],0),big=its.reduce((a,i)=>i["p"+q]>a["p"+q]?i:a,its[0]);big["p"+q]=Math.max(0,big["p"+q]+d)}
+function fitCats(){const tot=CFG.cats.reduce((a,c)=>a+(+c.t||0),0);if(!tot||!CFG.bud)return;
+ CFG.cats.forEach(c=>c.t=r50((+c.t||0)*CFG.bud/tot));
+ const d=CFG.bud-CFG.cats.reduce((a,c)=>a+c.t,0),big=CFG.cats.reduce((a,c)=>c.t>a.t?c:a,CFG.cats[0]);big.t=Math.max(0,big.t+d)}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getPreset=()=>ld(KP,null);
+const sv=()=>{try{localStorage.setItem(KC,JSON.stringify(CFG));localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KH,JSON.stringify(HIST));localStorage.setItem(KY,JSON.stringify(PAY))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const m=n=>"$"+Math.round(n).toLocaleString("es-CO"),pc=n=>Math.round((n||0)*100)+"%";
+const tint=c=>`color-mix(in srgb,${c} 13%,#fff)`;
+const rows=q=>{const r=[];CFG.cats.forEach((c,ci)=>c.items.forEach(it=>{if(String(it["q"+q]||"").trim()!=="")r.push({ci,id:it.id,n:it.n,qty:it["q"+q],est:+it["p"+q]||0})}));return r};
+function tot(q){const t={est:0,real:0,done:0,n:0,cat:CFG.cats.map(()=>[0,0])};
+ rows(q).forEach(r=>{const s=S[q][r.id]||{},p=+s.p||0;t.est+=r.est;t.n++;t.real+=p;t.cat[r.ci][0]+=r.est;t.cat[r.ci][1]+=p;if(s.c)t.done++});return t}
+const card=(l,v)=>`<div class="card"><span>${l}</span><b>${v}</b></div>`;
+const cls=ok=>ok?"ok":"bad";
+
+function sumList(q){const t=tot(q),b=CFG["b"+q],s=b-t.real;
+ $("sum").innerHTML=card("Presupuesto",m(b))+card("Estimado lista",m(t.est))+card("Gasto real",m(t.real))+card("Saldo disponible",`<span style="font-size:inherit;text-transform:none;color:${s<0?"#b0392c":"#1e6f4e"}">${m(s)}</span>`)+card("% usado",pc(b?t.real/b:0))+card("Comprados",t.done+" de "+t.n)}
+function list(q){
+ let h=`<h1>Quincena ${q}</h1><p class="sub">Días ${q==1?"1 al 15":"16 al 30"} · anota el precio real y marca lo comprado.</p><div class="cards" id="sum"></div><div class="wrap"><table><tr><th>Categoría</th><th>Producto</th><th>Cantidad</th><th>Presupuesto estimado ✎</th><th>Precio real pagado</th><th>Comprado</th></tr>`;
+ rows(q).forEach(r=>{const s=S[q][r.id]||{},c=CFG.cats[r.ci],over=s.p!==""&&s.p!=null&&+s.p>r.est,bg=`style="background:${tint(c.c)}"`;
+  h+=`<tr class="${s.c?"done":""} ${over?"over":""}"><td class="cat" style="background:${c.c}">${esc(c.n)}</td><td ${bg}>${esc(r.n)}</td><td class="c" ${bg}>${esc(r.qty)}</td><td class="n" ${bg}><input class="est" type="number" min="0" step="50" inputmode="numeric" data-q="${q}" data-k="${r.id}" value="${r.est}" aria-label="Presupuesto estimado"></td><td class="n"><input class="price" type="number" min="0" step="50" inputmode="numeric" data-q="${q}" data-k="${r.id}" data-e="${r.est}" value="${s.p??""}"></td><td class="c"><input type="checkbox" data-q="${q}" data-k="${r.id}" ${s.c?"checked":""}></td></tr>`});
+ $("app").innerHTML=h+"</table></div>";sumList(q)}
+
+function resumen(){
+ const a=tot(1),b=tot(2),real=a.real+b.real,est=a.est+b.est,B=CFG.bud,H1=CFG.b1,H2=CFG.b2;
+ let h=`<h1>Xyra Hogar</h1><p class="sub">${CFG.people} persona${CFG.people==1?"":"s"} · Cúcuta · presupuesto ${m(B)} COP al mes</p><div class="cards">`+card("Presupuesto mensual",m(B))+card("Gasto real acumulado",m(real))+card("Saldo disponible",`<span style="font-size:inherit;text-transform:none;color:${B-real<0?"#b0392c":"#1e6f4e"}">${m(B-real)}</span>`)+card("Gasto real por persona",m(real/CFG.people))+card("Avance de compras",pc((a.done+b.done)/((a.n+b.n)||1)))+"</div>";
+ h+='<h2>Avance por quincena</h2><div class="wrap"><table><tr><th>Concepto</th><th>Quincena 1</th><th>Quincena 2</th><th>Mes</th></tr>';
+ [["Presupuesto",H1,H2,B],["Estimado de la lista",a.est,b.est,est],["Gasto real",a.real,b.real,real],["Gasto real acumulado",a.real,real,real],["Saldo disponible",H1-a.real,H2-b.real,B-real]].forEach(r=>h+=`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n"><b>${m(v)}</b></td>`).join("")}</tr>`);
+ h+=`<tr><td>Productos comprados</td><td class="n">${a.done} de ${a.n}</td><td class="n">${b.done} de ${b.n}</td><td class="n">${a.done+b.done} de ${a.n+b.n}</td></tr></table></div>`;
+ h+='<h2>Distribución por categorías</h2><div class="wrap"><table><tr><th>Categoría</th><th>Presupuesto mensual</th><th>Estimado Q1</th><th>Estimado Q2</th><th>Gasto real</th><th>Saldo</th><th>% usado</th></tr>';
+ CFG.cats.forEach((c,i)=>{const e1=a.cat[i][0],e2=b.cat[i][0],r=a.cat[i][1]+b.cat[i][1],p=+c.t||0,s=p-r,bg=`style="background:${tint(c.c)}"`;
+  h+=`<tr><td class="cat" style="background:${c.c}">${esc(c.n)}</td><td class="n" ${bg}>${m(p)}</td><td class="n" ${bg}>${m(e1)}</td><td class="n" ${bg}>${m(e2)}</td><td class="n" ${bg}>${m(r)}</td><td class="n ${s<0?"bad":""}" ${bg}>${m(s)}</td><td ${bg}><div class="bar"><i style="width:${p?Math.min(100,r/p*100):0}%;background:${r>p?"#b0392c":c.c}"></i></div>${pc(p?r/p:0)}</td></tr>`});
+ h+='</table></div><h2>Indicadores de cumplimiento</h2><div class="wrap"><table>';
+ [[`Lista de la quincena 1 suma exactamente ${m(H1)}`,a.est===H1],[`Lista de la quincena 2 suma exactamente ${m(H2)}`,b.est===H2],["Presupuestos de las quincenas suman el tope mensual",H1+H2===B],[`Estimado del mes no supera ${m(B)}`,est<=B],["Gasto real de la quincena 1 dentro de su presupuesto",a.real<=H1],["Gasto real de la quincena 2 dentro de su presupuesto",b.real<=H2],[`Gasto real del mes dentro de ${m(B)}`,real<=B]]
+  .forEach(r=>h+=`<tr><td>${r[0]}</td><td class="c ${cls(r[1])}">${r[1]?"✔ Cumple":"✘ Revisar"}</td></tr>`);
+ $("app").innerHTML=h+'</table></div><p class="note">Los precios son estimaciones de planificación para Cúcuta, no cotizaciones verificadas.</p>'}
+
+function ayuda(){$("app").innerHTML=`<h1>Cómo usar</h1><p class="sub">Todo se guarda en este navegador.</p><ol>
+<li>Abre <b>Quincena 1</b> o <b>Quincena 2</b>, escribe el <b>precio real pagado</b> y marca <b>Comprado</b> al comprar.</li>
+<li>La fila se pone verde al marcarla; si el precio real supera el estimado, se muestra en rojo.</li>
+<li><b>Resumen</b> calcula gasto real, acumulado, saldo, reparto por categorías e indicadores.</li>
+<li><b>Reiniciar listas</b> borra precios reales y marcas; conserva productos, cantidades y presupuestos.</li>
+<li><b>Admin</b> tiene tres secciones: <b>General</b> (número de personas y presupuestos), <b>Categorías y productos</b> (topes, productos, cantidades y precios estimados; deja la cantidad vacía si no se compra en esa quincena) y <b>Respaldo y predefinidos</b>.</li>
+<li><b>Gestión</b> guarda el historial de cada mes o quincena cerrada, compara períodos y categorías, y lleva la cuenta de quién pagó qué.</li>
+<li>En <b>Respaldo y predefinidos</b> puedes guardar tu configuración actual como <b>predefinida</b> (a la que vuelve «Restaurar predefinidos»), y usar <b>Exportar</b>/<b>Importar</b> para llevarla a otro dispositivo o navegador.</li></ol>`}
+
+// ---------------- ADMIN
+function admSum(){const a=tot(1),b=tot(2),B=CFG.bud,E=a.est+b.est,P=CFG.b1+CFG.b2,
+ k=(l,v,ok,msg)=>`<div class="card" style="text-align:left"><span>${l}</span><div style="margin-top:6px;font-size:14px"><b class="${ok?"ok":"bad"}" style="display:inline;font-size:inherit">${m(v)}</b> ${msg}</div></div>`,
+ d=(v,H)=>v===H?"✔ cuadra con "+m(H):v>H?"⚠ excede "+m(v-H):"⚠ faltan "+m(H-v);
+ if($("adm-sum"))$("adm-sum").innerHTML=k("Estimado quincena 1",a.est,a.est===CFG.b1,d(a.est,CFG.b1))+k("Estimado quincena 2",b.est,b.est===CFG.b2,d(b.est,CFG.b2))+k("Estimado del mes",E,E<=B,E<=B?"✔ dentro del tope "+m(B):"⚠ supera el tope")+k("Presupuestos de quincena",P,P===B,P===B?"✔ suman el tope mensual":P>B?"⚠ superan el tope":"⚠ no usan todo el tope");
+ if($("pplnote"))$("pplnote").textContent=m(B/CFG.people)+" por persona al mes · "+m(B/CFG.people/2)+" por quincena";
+ CFG.cats.forEach((c,i)=>{const e=a.cat[i][0]+b.cat[i][0],el=$("cs"+i);if(el)el.innerHTML=`Estimado <b class="${e<=c.t?"ok":"bad"}">${m(e)}</b> ${e<=c.t?"✔":"⚠ excede el tope"}`})}
+let at="g";
+function admin(){
+ const T=[["g","General"],["c","Categorías y productos"],["p","Respaldo y predefinidos"]];
+ let h=`<h1>Administración</h1><p class="sub">Edita la configuración de la página. Los cambios se guardan solos y se reflejan en las listas y el resumen.</p><nav class="pill apills" aria-label="Secciones de administración">${T.map(t=>`<button data-at="${t[0]}" class="${t[0]==at?"on":""}">${t[1]}</button>`).join("")}</nav>`;
+ const cuadre='<div class="cards" id="adm-sum" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>';
+ if(at==="g"){
+  h+=`<div class="sec"><h3>Personas</h3><p class="note">Para cuántas personas es el mercado. Se muestra en el resumen y sirve para calcular el gasto por persona.</p>
+  <div class="fields"><div class="field"><label for="ppl">Número de personas</label><div class="stepper"><button class="ghost" data-ppl="-1" aria-label="Quitar una persona">−</button><input id="ppl" type="number" min="1" max="20" step="1" value="${CFG.people}"><button class="ghost" data-ppl="1" aria-label="Agregar una persona">+</button></div></div><span class="note" id="pplnote"></span></div></div>
+  <div class="sec"><h3>Presupuesto</h3><p class="note">Tope del mes y cuánto le toca a cada quincena. Al cambiar un presupuesto, los precios estimados de los productos se ajustan solos en proporción para que la lista cuadre.</p>
+  <div class="fields"><div class="field"><label for="bud">Tope mensual</label><input id="bud" type="number" min="0" step="1000" value="${CFG.bud}"></div><div class="field"><label for="b1">Presupuesto quincena 1</label><input id="b1" type="number" min="0" step="1000" value="${CFG.b1}"></div><div class="field"><label for="b2">Presupuesto quincena 2</label><input id="b2" type="number" min="0" step="1000" value="${CFG.b2}"></div><button class="ghost" id="half">½ Repartir en partes iguales</button></div></div>
+  <h2>Cuadre de las listas</h2>${cuadre}`;
+ }else if(at==="c"){
+  h+=`<h2 style="margin-top:0">Cuadre de las listas</h2>${cuadre}`;
+  CFG.cats.forEach((c,ci)=>{
+   h+=`<div class="admcat"><div class="admhead"><input type="color" value="${c.c}" data-ci="${ci}" data-f="c" aria-label="Color"><input type="text" value="${esc(c.n)}" data-ci="${ci}" data-f="n" aria-label="Nombre de categoría"><label class="note">Tope mensual</label><input type="number" min="0" step="1000" value="${c.t}" data-ci="${ci}" data-f="t" style="width:120px;font-weight:600" aria-label="Tope mensual de la categoría"><span class="note" id="cs${ci}"></span><span style="flex:1"></span><button class="ghost danger" data-del-cat="${ci}">Eliminar categoría</button></div><div class="admbody"><table><tr><th>Producto</th><th>Cantidad Q1</th><th>$ Q1</th><th>Cantidad Q2</th><th>$ Q2</th><th></th></tr>`;
+   c.items.forEach((it,ii)=>{const d=`data-ci="${ci}" data-ii="${ii}"`;
+    h+=`<tr><td><input type="text" ${d} data-f="n" value="${esc(it.n)}"></td><td><input class="q" type="text" ${d} data-f="q1" value="${esc(it.q1)}" placeholder="—"></td><td><input type="number" min="0" step="50" ${d} data-f="p1" value="${it.p1}"></td><td><input class="q" type="text" ${d} data-f="q2" value="${esc(it.q2)}" placeholder="—"></td><td><input type="number" min="0" step="50" ${d} data-f="p2" value="${it.p2}"></td><td><button class="ghost danger" data-del="${ci}-${ii}" aria-label="Eliminar producto">✕</button></td></tr>`});
+   h+=`</table></div><div class="admfoot"><button class="ghost" data-add="${ci}">+ Agregar producto</button></div></div>`});
+  h+=`<button class="primary" id="addcat">+ Agregar categoría</button><p class="note" style="margin-top:12px">Cantidad vacía = el producto no se compra en esa quincena. El tope de cada categoría es el que se compara con el gasto real en el Resumen. También puedes editar el presupuesto estimado de cada producto directamente en las listas de cada quincena.</p>`;
+ }else{
+  const P=getPreset();
+  h+=`<div class="sec"><h3>Predefinidos</h3><p class="note">El predefinido es tu configuración base: número de personas, presupuestos, categorías, productos, cantidades y precios. Ajusta todo como quieras, guárdalo aquí y podrás volver a él cuando lo necesites.</p>
+  <div class="row"><button class="primary" id="savep">💾 Guardar configuración actual como predefinida</button><button class="ghost" id="restp" ${P?"":"disabled style=\"opacity:.5;cursor:not-allowed\""}>↩ Restaurar predefinidos</button><button class="ghost danger" id="def">Restaurar de fábrica</button></div>
+  <p class="status">${P?"✔ Predefinido guardado el "+esc(P.date)+" · "+P.cfg.people+" persona"+(P.cfg.people==1?"":"s")+" · tope "+m(P.cfg.bud):"Aún no has guardado un predefinido. «Restaurar de fábrica» vuelve a los valores originales de la página."}</p></div>
+  <div class="sec"><h3>Respaldo</h3><p class="note">Guarda una copia en un archivo o llévala a otro dispositivo o navegador. Incluye tu predefinido.</p>
+  <div class="row"><button class="ghost" id="exp">⬇ Exportar</button><button class="ghost" id="imp">⬆ Importar</button><input type="file" id="file" accept="application/json" hidden></div></div>`;
+ }
+ $("app").innerHTML=h;admSum()}
+
+
+/* ===== Gestión ===== */
+const nowK=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const mesL=k=>{const[y,mo]=k.split("-"),t=new Date(+y,mo-1,1).toLocaleDateString("es-CO",{month:"long",year:"numeric"});return t[0].toUpperCase()+t.slice(1)};
+const nm=i=>(CFG.payers[i]||"").trim()||"Persona "+(i+1);
+const hoy=()=>nowK()+"-"+String(new Date().getDate()).padStart(2,"0");
+const perL=p=>p==="1"?"Quincena 1":p==="2"?"Quincena 2":"Mes completo";
+const pOf=x=>x.p||"m";
+function snap(k,p){const a=tot(1),b=tot(2),q=p==="m"?0:+p,t=q===1?a:q===2?b:null;
+ if(!t)return{k,p:"m",people:CFG.people,bud:CFG.bud,est:a.est+b.est,real:a.real+b.real,cats:CFG.cats.map((c,i)=>({n:c.n,c:c.c,t:c.t,est:a.cat[i][0]+b.cat[i][0],real:a.cat[i][1]+b.cat[i][1]}))};
+ return{k,p:String(q),people:CFG.people,bud:CFG["b"+q],est:t.est,real:t.real,cats:CFG.cats.map((c,i)=>({n:c.n,c:c.c,t:Math.round((+c.t||0)*(CFG["b"+q]/(CFG.bud||1))),est:t.cat[i][0],real:t.cat[i][1]}))}}
+const dif=(v,base)=>{const d=v-base;return d===0?"—":`<b class="${d>0?"bad":"ok"}">${d>0?"▲ ":"▼ "}${m(Math.abs(d))}</b>`};
+function gestion(){
+ const T=[["h","Historial"],["c","Comparación"],["p","Pagos"]],H=[...HIST].sort((a,b)=>a.k!==b.k?(a.k<b.k?1:-1):(pOf(a)>pOf(b)?1:-1));
+ let h=`<h1>Gestión</h1><p class="sub">Controla cómo van los gastos mes a mes y quién pone cuánto.</p><nav class="pill apills" aria-label="Secciones de gestión">${T.map(t=>`<button data-gt="${t[0]}" class="${t[0]==gt?"on":""}">${t[1]}</button>`).join("")}</nav>`;
+ if(gt==="h"){
+  const a=tot(1),b=tot(2);
+  h+=`<div class="sec"><h3>Cerrar período</h3><p class="note">Guarda en el historial el estimado y el gasto real del mes completo o de una sola quincena. Hoy: Q1 estimado ${m(a.est)} / real ${m(a.real)} · Q2 estimado ${m(b.est)} / real ${m(b.real)}.</p><div class="fields"><div class="field"><label for="gmes">Mes</label><input id="gmes" type="month" value="${nowK()}" style="width:170px"></div><div class="field"><label for="gper">Período</label><select id="gper" style="width:150px"><option value="m">Mes completo</option><option value="1">Quincena 1</option><option value="2">Quincena 2</option></select></div><button class="primary" id="gclose">Cerrar período</button></div></div>`;
+  h+=`<h2>Historial</h2>`;
+  if(!H.length)h+=`<p class="note">Aún no has cerrado ningún período.</p>`;
+  else{h+=`<div class="wrap"><table><tr><th>Mes</th><th>Período</th><th>Personas</th><th>Presupuesto</th><th>Estimado</th><th>Gasto real</th><th>Ahorro / exceso</th><th>Por persona</th><th></th></tr>`;
+   H.forEach(x=>{const d=x.bud-x.real;h+=`<tr><td>${mesL(x.k)}</td><td>${perL(pOf(x))}</td><td>${x.people}</td><td>${m(x.bud)}</td><td>${m(x.est)}</td><td><b>${m(x.real)}</b></td><td><b class="${d<0?"bad":"ok"}">${d<0?"−":"+"}${m(Math.abs(d))}</b></td><td>${m(x.real/(x.people||1))}</td><td><button class="ghost danger" data-ghd="${x.k}|${pOf(x)}" aria-label="Eliminar período">✕</button></td></tr>`});
+   h+=`</table></div>`}
+ }else if(gt==="c"){
+  const L=HIST.filter(x=>pOf(x)===gf).sort((a,b)=>a.k>b.k?1:-1).slice(-6);
+  h+=`<nav class="pill apills" aria-label="Período a comparar">${[["m","Mensual"],["1","Quincena 1"],["2","Quincena 2"]].map(t=>`<button data-gf="${t[0]}" class="${t[0]==gf?"on":""}">${t[1]}</button>`).join("")}</nav>`;
+  if(L.length<2)h+=`<p class="note">Cierra al menos dos períodos de tipo <b>${perL(gf)}</b> en <b>Historial</b> para poder compararlos.</p>`;
+  if(L.length){
+   h+=`<h2 style="margin-top:0">Gasto real · ${perL(gf)}</h2><div class="wrap"><table><tr><th>Mes</th><th>Presupuesto</th><th>Gasto real</th><th>Vs anterior</th></tr>`;
+   L.forEach((x,i)=>h+=`<tr><td>${mesL(x.k)}</td><td>${m(x.bud)}</td><td><b>${m(x.real)}</b></td><td>${i?dif(x.real,L[i-1].real):"—"}</td></tr>`);
+   h+=`</table></div><h2>Por categoría</h2><p class="note">En rojo, el gasto superó el tope de la categoría en ese período.</p><div class="wrap"><table><tr><th>Categoría</th>${L.map(x=>`<th>${mesL(x.k)}</th>`).join("")}<th>Vs anterior</th></tr>`;
+   const names=[];L.forEach(x=>x.cats.forEach(c=>{if(!names.includes(c.n))names.push(c.n)}));
+   names.forEach(n=>{const g=x=>x.cats.find(c=>c.n===n);
+    h+=`<tr><td>${esc(n)}</td>${L.map(x=>{const c=g(x);return c?`<td class="${c.real>c.t?"bad":""}">${m(c.real)}</td>`:"<td>—</td>"}).join("")}<td>${L.length>1&&g(L[L.length-1])&&g(L[L.length-2])?dif(g(L[L.length-1]).real,g(L[L.length-2]).real):"—"}</td></tr>`});
+   h+=`</table></div>`}
+ }else{
+  const t=[0,0];PAY.forEach(x=>t[x.w]+=+x.a||0);const tt=t[0]+t[1],d=(t[0]-t[1])/2;
+  h+=`<div class="sec"><h3>Personas</h3><p class="note">Nombres que se usan en los pagos.</p><div class="fields"><div class="field"><label for="gn0">Persona 1</label><input id="gn0" type="text" value="${esc(CFG.payers[0])}" style="width:160px"></div><div class="field"><label for="gn1">Persona 2</label><input id="gn1" type="text" value="${esc(CFG.payers[1])}" style="width:160px"></div></div></div>
+  <div class="sec"><h3>Registrar un pago</h3><div class="fields"><div class="field"><label for="gpd">Fecha</label><input id="gpd" type="date" value="${hoy()}" style="width:160px"></div><div class="field"><label for="gpw">Quién pagó</label><select id="gpw" style="width:140px"><option value="0">${esc(nm(0))}</option><option value="1">${esc(nm(1))}</option></select></div><div class="field"><label for="gpa">Monto</label><input id="gpa" type="number" min="0" step="500" placeholder="0"></div><div class="field"><label for="gpn">Concepto</label><input id="gpn" type="text" placeholder="Ej. mercado Q1" style="width:200px"></div><button class="primary" id="gpadd">Agregar</button></div></div>
+  <div class="cards"><div class="card"><span>Pagó ${esc(nm(0))}</span><b>${m(t[0])}</b></div><div class="card"><span>Pagó ${esc(nm(1))}</span><b>${m(t[1])}</b></div><div class="card"><span>Total</span><b>${m(tt)}</b></div><div class="card"><span>Para quedar a mano (50/50)</span><b style="font-size:15px">${!tt||d===0?"Están a mano":esc(nm(d>0?1:0))+" le debe "+m(Math.abs(d))+" a "+esc(nm(d>0?0:1))}</b></div></div>
+  <h2>Pagos registrados</h2>`;
+  if(!PAY.length)h+=`<p class="note">Aún no hay pagos registrados.</p>`;
+  else{h+=`<div class="wrap"><table><tr><th>Fecha</th><th>Quién pagó</th><th>Concepto</th><th>Monto</th><th></th></tr>`;
+   PAY.map((x,i)=>[x,i]).sort((a,b)=>a[0].d<b[0].d?1:-1).forEach(([x,i])=>h+=`<tr><td>${esc(x.d)}</td><td>${esc(nm(x.w))}</td><td>${esc(x.n)}</td><td><b>${m(x.a)}</b></td><td><button class="ghost danger" data-gpay="${i}" aria-label="Eliminar pago">✕</button></td></tr>`);
+   h+=`</table></div><div class="row" style="margin-top:12px"><button class="ghost danger" id="gsettle">Saldar cuentas (borrar pagos)</button></div>`}
+ }
+ $("app").innerHTML=h}
+
+function render(){
+ $("nav").innerHTML=[["r","Resumen"],[1,"Quincena 1"],[2,"Quincena 2"],["g","Gestión"],["i","Instrucciones"],["a","Admin"]].map(t=>`<button data-v="${t[0]}" class="${t[0]==view?"on":""}">${t[1]}</button>`).join("");
+ view==="r"?resumen():view==="g"?gestion():view==="i"?ayuda():view==="a"?admin():list(view)}
+
+$("nav").onclick=e=>{const v=e.target.dataset.v;if(v){view=["r","i","a","g"].includes(v)?v:+v;render();scrollTo(0,0)}};
+const A=$("app");
+A.addEventListener("input",e=>{const t=e.target;
+ if(t.classList.contains("est")){const q=t.dataset.q;let it;CFG.cats.forEach(c=>c.items.forEach(i=>{if(i.id===t.dataset.k)it=i}));if(it){it["p"+q]=+t.value||0;const tr=t.closest("tr"),pr=tr.querySelector(".price");pr.dataset.e=it["p"+q];tr.classList.toggle("over",pr.value!==""&&+pr.value>it["p"+q]);sv();sumList(+q)}return}
+ if(t.classList.contains("price")){const q=t.dataset.q;(S[q][t.dataset.k]=S[q][t.dataset.k]||{}).p=t.value;t.closest("tr").classList.toggle("over",t.value!==""&&+t.value>+t.dataset.e);sv();sumList(+q);return}
+ if(t.id==="gn0"||t.id==="gn1"){CFG.payers[+t.id[2]]=t.value;sv();return}
+ if(t.id==="ppl"){CFG.people=Math.max(1,Math.round(+t.value||1));sv();admSum();return}
+ if(["bud","b1","b2"].includes(t.id)){CFG[t.id]=+t.value||0;sv();admSum();return}
+ const f=t.dataset.f;if(!f)return;const c=CFG.cats[t.dataset.ci];
+ if(t.dataset.ii===undefined){c[f]=f==="t"?(+t.value||0):t.value}else{c.items[t.dataset.ii][f]=t.type==="number"?(+t.value||0):t.value}
+ sv();admSum()});
+A.addEventListener("change",e=>{const t=e.target;
+ if(t.type==="checkbox"){const q=t.dataset.q;(S[q][t.dataset.k]=S[q][t.dataset.k]||{}).c=t.checked;t.closest("tr").classList.toggle("done",t.checked);sv();sumList(+q)}
+ if(t.id==="gn0"||t.id==="gn1"){gestion();return}
+ if(t.id==="ppl"){norm();t.value=CFG.people;sv()}
+ if(["bud","b1","b2"].includes(t.id)){
+  if(t.id==="bud"){const o=(CFG.b1+CFG.b2)||CFG.bud;CFG.b1=r50(CFG.bud*(CFG.b1/o));CFG.b2=CFG.bud-CFG.b1;fitCats();fit(1);fit(2)}
+  else fit(+t.id[1]);
+  sv();admin()}
+ if(t.id==="file"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.cfg||!Array.isArray(d.cfg.cats))throw 0;CFG=d.cfg;norm();S=d.state||{1:{},2:{}};if(Array.isArray(d.hist))HIST=d.hist;if(Array.isArray(d.pay))PAY=d.pay;if(d.preset&&d.preset.cfg)localStorage.setItem(KP,JSON.stringify(d.preset));sv();admin()}catch(x){alert("El archivo no es una configuración válida.")}};r.readAsText(t.files[0])}});
+A.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.gt){gt=t.dataset.gt;gestion();scrollTo(0,0)}
+ else if(t.dataset.gf){gf=t.dataset.gf;gestion()}
+ else if(t.id==="gclose"){const k=$("gmes").value,p=$("gper").value;if(!k){alert("Elige el mes.");return}
+  const lbl=mesL(k)+" · "+perL(p),i=HIST.findIndex(x=>x.k===k&&pOf(x)===p);
+  if(i>=0&&!confirm(lbl+" ya está en el historial. ¿Reemplazarlo con los datos actuales?"))return;
+  const x=snap(k,p);if(i>=0)HIST[i]=x;else HIST.push(x);
+  if(confirm(lbl+" guardado en el historial.\n\n¿Reiniciar "+(p==="m"?"las listas":"la lista de la quincena "+p)+" para empezar de nuevo? (borra precios reales y marcas; conserva productos y presupuestos)")){if(p==="m")S={1:{},2:{}};else S[p]={}}
+  sv();gestion()}
+ else if(t.dataset.ghd){const[k,p]=t.dataset.ghd.split("|");if(confirm("¿Eliminar "+mesL(k)+" · "+perL(p)+" del historial?")){HIST=HIST.filter(x=>!(x.k===k&&pOf(x)===p));sv();gestion()}}
+ else if(t.id==="gpadd"){const a=+$("gpa").value;if(!(a>0)){alert("Escribe el monto pagado.");return}
+  PAY.push({d:$("gpd").value||hoy(),w:+$("gpw").value,a,n:$("gpn").value.trim()});sv();gestion()}
+ else if(t.dataset.gpay!==undefined){PAY.splice(+t.dataset.gpay,1);sv();gestion()}
+ else if(t.id==="gsettle"){if(confirm("Se borrarán todos los pagos registrados. ¿Continuar?")){PAY=[];sv();gestion()}}
+ else if(t.dataset.at){at=t.dataset.at;admin();scrollTo(0,0)}
+ else if(t.dataset.ppl){CFG.people=Math.min(20,Math.max(1,CFG.people+(+t.dataset.ppl)));sv();admin()}
+ else if(t.dataset.add!==undefined){CFG.cats[t.dataset.add].items.push({id:"n"+Date.now()+Math.random().toString(36).slice(2,6),n:"Nuevo producto",q1:"1 unid.",p1:0,q2:"1 unid.",p2:0});sv();admin()}
+ else if(t.dataset.del){const[c,i]=t.dataset.del.split("-");CFG.cats[c].items.splice(i,1);sv();admin()}
+ else if(t.dataset.delCat!==undefined){if(confirm("¿Eliminar la categoría y todos sus productos?")){CFG.cats.splice(t.dataset.delCat,1);sv();admin()}}
+ else if(t.id==="addcat"){CFG.cats.push({n:"Nueva categoría",c:"#5d7f73",t:0,items:[]});sv();admin()}
+ else if(t.id==="half"){CFG.b1=CFG.b2=CFG.bud/2;fit(1);fit(2);sv();admin()}
+ else if(t.id==="savep"){const d=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"});try{localStorage.setItem(KP,JSON.stringify({date:d,cfg:clone(CFG)}))}catch(x){}admin()}
+ else if(t.id==="restp"){const P=getPreset();if(P&&confirm("Se reemplazará la configuración actual por tu predefinido. Los precios reales y marcas de compra se conservan. ¿Continuar?")){CFG=clone(P.cfg);norm();sv();admin()}}
+ else if(t.id==="def"){if(confirm("Se restaurarán personas, productos, cantidades, precios y presupuesto originales de fábrica. Tu predefinido guardado no se borra. ¿Continuar?")){CFG=mkDef();sv();admin()}}
+ else if(t.id==="exp"){const u=URL.createObjectURL(new Blob([JSON.stringify({cfg:CFG,state:S,hist:HIST,pay:PAY,preset:getPreset()},null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="xyra-hogar-config.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ else if(t.id==="imp"){$("file").click()}});
+$("reset").onclick=()=>{if(confirm("Se borrarán los precios reales y se desmarcarán todos los productos de ambas quincenas.\n\nSe conservan productos, cantidades y presupuestos estimados.\n\n¿Continuar?")){S={1:{},2:{}};sv();if(view==="a")view="r";render()}};
+render();
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
+
+{
+  "name": "Xyra Hogar | Control quincenal",
+  "short_name": "Xyra Hogar",
+  "description": "Control de mercado quincenal: listas, presupuesto, gestión e historial.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf2ef",
+  "theme_color": "#255e52",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+
+# Xyra Hogar | Control quincenal
+
+App web instalable (PWA). Los datos se guardan solo en el navegador de cada celular.
+
+## Publicar en GitHub Pages
+1. Crea un repositorio nuevo en github.com (por ejemplo `xyra-hogar`).
+2. Sube todo el contenido de esta carpeta (index.html, manifest.webmanifest, sw.js y la carpeta icons).
+3. En el repositorio: Settings → Pages → Branch: `main`, carpeta `/ (root)` → Save.
+4. En unos minutos queda en `https://TU-USUARIO.github.io/xyra-hogar/`.
+
+## Instalar en el celular
+- Android (Chrome): menú ⋮ → Instalar app.
+- iPhone (Safari): Compartir → Agregar a pantalla de inicio.
+
+## Actualizar
+Cambia los archivos en el repositorio y sube `VERSION` en `sw.js` (xyra-hogar-v3, v4…) para que los celulares tomen la versión nueva.
+
+// Sube la versión cuando cambies archivos, para que los celulares actualicen.
+const VERSION = "xyra-hogar-v2";
+const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+// Primero intenta la red (para recibir actualizaciones) y si no hay internet usa lo guardado.
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(r).then(res => {
+      if (res.ok) { const copia = res.clone(); caches.open(VERSION).then(c => c.put(r, copia)); }
+      return res;
+    }).catch(() => caches.match(r).then(x => x || caches.match("./index.html")))
+  );
+});
