@@ -1,5 +1,5 @@
 // Sube la versión cuando cambies archivos, para que los celulares actualicen.
-const VERSION = "xyra-hogar-v5";
+const VERSION = "xyra-hogar-v6";
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/logo-header.png", "./supabase.js", "./config.js", "./sync.js"];
 

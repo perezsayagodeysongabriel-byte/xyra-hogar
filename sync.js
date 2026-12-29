@@ -57,6 +57,7 @@
 
   async function login() {
     var us = document.getElementById("lg-user").value.trim().toLowerCase(), pw = document.getElementById("lg-pass").value;
+    if (/^\d{4}$/.test(pw)) pw += (C.relleno || "");
     var dom = C.dominio || "xyra.local", em = us.indexOf("@") > -1 ? us : us + "@" + dom;
     var b = document.getElementById("lg-go"), er = document.getElementById("lg-err");
     b.disabled = true; b.textContent = "Entrando…"; er.textContent = "";
