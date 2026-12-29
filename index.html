@@ -66,6 +66,7 @@ tr.done td{background:#dcebdf!important}tr.over .price{color:#b0392c}
 .admbody{overflow-x:auto}.admbody table td{padding:5px 6px}.admbody input[type=text]{min-width:120px}.admbody .q{min-width:90px}.admbody input[type=number]{min-width:84px;text-align:right}
 .admfoot{padding:10px 12px}
 .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.sec select,.sec input[type=month],.sec input[type=date]{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:inherit;box-sizing:border-box}
 .sec h3{margin:0 0 4px;font-size:14px;font-weight:600;color:#285a50}
 .sec>.note{margin:0 0 12px}
 .fields{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
@@ -88,6 +89,8 @@ ol li{margin-bottom:8px;line-height:1.55;color:#40594f;font-size:14px}
  </header>
  <main id="app"></main>
 </section></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
 <script>
 // Valores por defecto: "producto|cant Q1|$ Q1|cant Q2|$ Q2"  (cantidad vacía = no se compra en esa quincena)
 const DEF=[
@@ -114,7 +117,7 @@ function fitCats(){const tot=CFG.cats.reduce((a,c)=>a+(+c.t||0),0);if(!tot||!CFG
  const d=CFG.bud-CFG.cats.reduce((a,c)=>a+c.t,0),big=CFG.cats.reduce((a,c)=>c.t>a.t?c:a,CFG.cats[0]);big.t=Math.max(0,big.t+d)}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const getPreset=()=>ld(KP,null);
-const sv=()=>{try{localStorage.setItem(KC,JSON.stringify(CFG));localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KH,JSON.stringify(HIST));localStorage.setItem(KY,JSON.stringify(PAY))}catch(e){}};
+const sv=()=>{try{localStorage.setItem(KC,JSON.stringify(CFG));localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KH,JSON.stringify(HIST));localStorage.setItem(KY,JSON.stringify(PAY))}catch(e){}if(typeof pushSoon==="function")pushSoon()};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const m=n=>"$"+Math.round(n).toLocaleString("es-CO"),pc=n=>Math.round((n||0)*100)+"%";
@@ -187,6 +190,7 @@ function admin(){
   h+=`<div class="sec"><h3>Predefinidos</h3><p class="note">El predefinido es tu configuración base: número de personas, presupuestos, categorías, productos, cantidades y precios. Ajusta todo como quieras, guárdalo aquí y podrás volver a él cuando lo necesites.</p>
   <div class="row"><button class="primary" id="savep">💾 Guardar configuración actual como predefinida</button><button class="ghost" id="restp" ${P?"":"disabled style=\"opacity:.5;cursor:not-allowed\""}>↩ Restaurar predefinidos</button><button class="ghost danger" id="def">Restaurar de fábrica</button></div>
   <p class="status">${P?"✔ Predefinido guardado el "+esc(P.date)+" · "+P.cfg.people+" persona"+(P.cfg.people==1?"":"s")+" · tope "+m(P.cfg.bud):"Aún no has guardado un predefinido. «Restaurar de fábrica» vuelve a los valores originales de la página."}</p></div>
+  ${window.XYRA_ON?`<div class="sec"><h3>Cuenta compartida</h3><p class="note">Sesión iniciada${window.XYRA_EMAIL?" como <b>"+esc(window.XYRA_EMAIL)+"</b>":""}. Los cambios se sincronizan solos con el otro celular.</p><div class="row"><button class="ghost danger" id="logout">Cerrar sesión</button></div></div>`:""}
   <div class="sec"><h3>Respaldo</h3><p class="note">Guarda una copia en un archivo o llévala a otro dispositivo o navegador. Incluye tu predefinido.</p>
   <div class="row"><button class="ghost" id="exp">⬇ Exportar</button><button class="ghost" id="imp">⬆ Importar</button><input type="file" id="file" accept="application/json" hidden></div></div>`;
  }
@@ -294,5 +298,6 @@ $("reset").onclick=()=>{if(confirm("Se borrarán los precios reales y se desmarc
 render();
 if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
+<script src="sync.js"></script>
 </body>
 </html>

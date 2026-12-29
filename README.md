@@ -1,16 +1,15 @@
 # Xyra Hogar | Control quincenal
 
-App web instalable (PWA). Los datos se guardan solo en el navegador de cada celular.
+App web instalable (PWA).
+
+## Archivos
+- `index.html`: la app
+- `config.js`: datos públicos de conexión a Supabase. Si dejas `url` vacío, la app funciona solo local (sin cuenta ni sincronización).
+- `sync.js` y `supabase.js`: inicio de sesión y sincronización
+- `manifest.webmanifest`, `sw.js`, `icons/`: instalación como app
 
 ## Publicar en GitHub Pages
-1. Crea un repositorio nuevo en github.com (por ejemplo `xyra-hogar`).
-2. Sube todo el contenido de esta carpeta (index.html, manifest.webmanifest, sw.js y la carpeta icons).
-3. En el repositorio: Settings → Pages → Branch: `main`, carpeta `/ (root)` → Save.
-4. En unos minutos queda en `https://TU-USUARIO.github.io/xyra-hogar/`.
-
-## Instalar en el celular
-- Android (Chrome): menú ⋮ → Instalar app.
-- iPhone (Safari): Compartir → Agregar a pantalla de inicio.
+Sube todo el contenido de esta carpeta al repositorio (rama `main`, carpeta raíz) y activa Settings → Pages.
 
 ## Actualizar
-Cambia los archivos en el repositorio y sube `VERSION` en `sw.js` (xyra-hogar-v3, v4…) para que los celulares tomen la versión nueva.
+Sube los archivos nuevos y cambia `VERSION` en `sw.js` (xyra-hogar-v5, v6…) para que los celulares tomen la versión nueva.

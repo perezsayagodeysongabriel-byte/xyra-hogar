@@ -1,7 +1,7 @@
 // Sube la versión cuando cambies archivos, para que los celulares actualicen.
-const VERSION = "xyra-hogar-v3";
+const VERSION = "xyra-hogar-v5";
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/logo-header.png"];
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/logo-header.png", "./supabase.js", "./config.js", "./sync.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
