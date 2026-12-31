@@ -105,7 +105,7 @@ const KC="mq_cfg_v2",KS="mq_state_v2",KP="mq_preset_v2";
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const KH="mq_hist_v2",KY="mq_pay_v2";
 let CFG=ld(KC,null)||mkDef(),S=ld(KS,{1:{},2:{}}),view="r",HIST=ld(KH,[]),PAY=ld(KY,[]),gt="h",gf="m";
-function norm(){if(!Array.isArray(CFG.payers))CFG.payers=["Yo","Pareja"];CFG.people=Math.max(1,Math.round(+CFG.people||2));CFG.bud=+CFG.bud||0;if(CFG.b1==null)CFG.b1=CFG.bud/2;if(CFG.b2==null)CFG.b2=CFG.bud/2;CFG.cats.forEach(c=>{if(c.t==null)c.t=c.items.reduce((s,i)=>s+(+i.p1||0)+(+i.p2||0),0)})}
+function norm(){CFG.scan=Object.assign({conf:45,sharp:60,tol:2,minItems:1},CFG.scan||{});if(!CFG.alias||typeof CFG.alias!=="object")CFG.alias={};if(!Array.isArray(CFG.payers))CFG.payers=["Yo","Pareja"];CFG.people=Math.max(1,Math.round(+CFG.people||2));CFG.bud=+CFG.bud||0;if(CFG.b1==null)CFG.b1=CFG.bud/2;if(CFG.b2==null)CFG.b2=CFG.bud/2;CFG.cats.forEach(c=>{if(c.t==null)c.t=c.items.reduce((s,i)=>s+(+i.p1||0)+(+i.p2||0),0)})}
 norm();
 const r50=n=>Math.round(n/50)*50;
 function fit(q){const T=CFG["b"+q],its=[];CFG.cats.forEach(c=>c.items.forEach(i=>{if(String(i["q"+q]||"").trim()!==""&&(+i["p"+q]||0)>0)its.push(i)}));
@@ -131,7 +131,7 @@ const cls=ok=>ok?"ok":"bad";
 function sumList(q){const t=tot(q),b=CFG["b"+q],s=b-t.real;
  $("sum").innerHTML=card("Presupuesto",m(b))+card("Estimado lista",m(t.est))+card("Gasto real",m(t.real))+card("Saldo disponible",`<span style="font-size:inherit;text-transform:none;color:${s<0?"#b0392c":"#1e6f4e"}">${m(s)}</span>`)+card("% usado",pc(b?t.real/b:0))+card("Comprados",t.done+" de "+t.n)}
 function list(q){
- let h=`<h1>Quincena ${q}</h1><p class="sub">Días ${q==1?"1 al 15":"16 al 30"} · anota el precio real y marca lo comprado.</p><div class="cards" id="sum"></div><div class="wrap"><table><tr><th>Categoría</th><th>Producto</th><th>Cantidad</th><th>Presupuesto estimado ✎</th><th>Precio real pagado</th><th>Comprado</th></tr>`;
+ let h=`<h1>Quincena ${q}</h1><p class="sub">Días ${q==1?"1 al 15":"16 al 30"} · anota el precio real y marca lo comprado.</p><div class="row" style="margin:0 0 14px"><button class="primary" data-scan="${q}">📷 Escanear factura</button></div><div class="cards" id="sum"></div><div class="wrap"><table><tr><th>Categoría</th><th>Producto</th><th>Cantidad</th><th>Presupuesto estimado ✎</th><th>Precio real pagado</th><th>Comprado</th></tr>`;
  rows(q).forEach(r=>{const s=S[q][r.id]||{},c=CFG.cats[r.ci],over=s.p!==""&&s.p!=null&&+s.p>r.est,bg=`style="background:${tint(c.c)}"`;
   h+=`<tr class="${s.c?"done":""} ${over?"over":""}"><td class="cat" style="background:${c.c}">${esc(c.n)}</td><td ${bg}>${esc(r.n)}</td><td class="c" ${bg}>${esc(r.qty)}</td><td class="n" ${bg}><input class="est" type="number" min="0" step="50" inputmode="numeric" data-q="${q}" data-k="${r.id}" value="${r.est}" aria-label="Presupuesto estimado"></td><td class="n"><input class="price" type="number" min="0" step="50" inputmode="numeric" data-q="${q}" data-k="${r.id}" data-e="${r.est}" value="${s.p??""}"></td><td class="c"><input type="checkbox" data-q="${q}" data-k="${r.id}" ${s.c?"checked":""}></td></tr>`});
  $("app").innerHTML=h+"</table></div>";sumList(q)}
@@ -176,6 +176,9 @@ function admin(){
   <div class="fields"><div class="field"><label for="ppl">Número de personas</label><div class="stepper"><button class="ghost" data-ppl="-1" aria-label="Quitar una persona">−</button><input id="ppl" type="number" min="1" max="20" step="1" value="${CFG.people}"><button class="ghost" data-ppl="1" aria-label="Agregar una persona">+</button></div></div><span class="note" id="pplnote"></span></div></div>
   <div class="sec"><h3>Presupuesto</h3><p class="note">Tope del mes y cuánto le toca a cada quincena. Al cambiar un presupuesto, los precios estimados de los productos se ajustan solos en proporción para que la lista cuadre.</p>
   <div class="fields"><div class="field"><label for="bud">Tope mensual</label><input id="bud" type="number" min="0" step="1000" value="${CFG.bud}"></div><div class="field"><label for="b1">Presupuesto quincena 1</label><input id="b1" type="number" min="0" step="1000" value="${CFG.b1}"></div><div class="field"><label for="b2">Presupuesto quincena 2</label><input id="b2" type="number" min="0" step="1000" value="${CFG.b2}"></div><button class="ghost" id="half">½ Repartir en partes iguales</button></div></div>
+  <div class="sec"><h3>Escáner de facturas</h3><p class="note">Controla cuándo la app marca error al leer una factura. Si la foto o la lectura no pasan estos mínimos, la app no guarda nada y te pide otra foto.</p>
+  <div class="fields"><div class="field"><label for="sc_conf">Confianza mínima de lectura (%)</label><input id="sc_conf" type="number" min="0" max="100" value="${CFG.scan.conf}"></div><div class="field"><label for="sc_sharp">Nitidez mínima de la foto</label><input id="sc_sharp" type="number" min="0" value="${CFG.scan.sharp}"></div><div class="field"><label for="sc_tol">Diferencia permitida suma vs total ($)</label><input id="sc_tol" type="number" min="0" value="${CFG.scan.tol}"></div><div class="field"><label for="sc_minItems">Mínimo de productos leídos</label><input id="sc_minItems" type="number" min="1" value="${CFG.scan.minItems}"></div></div>
+  <p class="note" style="margin-top:8px">Una foto nítida suele dar más de 400 de nitidez; borrosa, menos de 100.</p></div>
   <h2>Cuadre de las listas</h2>${cuadre}`;
  }else if(at==="c"){
   h+=`<h2 style="margin-top:0">Cuadre de las listas</h2>${cuadre}`;
@@ -254,6 +257,7 @@ A.addEventListener("input",e=>{const t=e.target;
  if(t.classList.contains("est")){const q=t.dataset.q;let it;CFG.cats.forEach(c=>c.items.forEach(i=>{if(i.id===t.dataset.k)it=i}));if(it){it["p"+q]=+t.value||0;const tr=t.closest("tr"),pr=tr.querySelector(".price");pr.dataset.e=it["p"+q];tr.classList.toggle("over",pr.value!==""&&+pr.value>it["p"+q]);sv();sumList(+q)}return}
  if(t.classList.contains("price")){const q=t.dataset.q;(S[q][t.dataset.k]=S[q][t.dataset.k]||{}).p=t.value;t.closest("tr").classList.toggle("over",t.value!==""&&+t.value>+t.dataset.e);sv();sumList(+q);return}
  if(t.id==="gn0"||t.id==="gn1"){CFG.payers[+t.id[2]]=t.value;sv();return}
+ if(t.id&&t.id.indexOf("sc_")===0){CFG.scan[t.id.slice(3)]=+t.value||0;sv();return}
  if(t.id==="ppl"){CFG.people=Math.max(1,Math.round(+t.value||1));sv();admSum();return}
  if(["bud","b1","b2"].includes(t.id)){CFG[t.id]=+t.value||0;sv();admSum();return}
  const f=t.dataset.f;if(!f)return;const c=CFG.cats[t.dataset.ci];
@@ -299,5 +303,7 @@ render();
 if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 <script src="sync.js"></script>
+<script src="scan-core.js"></script>
+<script src="scan.js"></script>
 </body>
 </html>
